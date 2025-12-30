@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DarkSaaS+ All in One</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI,sans-serif;
+}
+body{
+  background:#0b0b0f;
+  color:#e5e7eb;
+}
+
+/* COMMON */
+.btn{
+  background:linear-gradient(135deg,#7c3aed,#9333ea);
+  padding:12px 22px;
+  border-radius:10px;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+.btn:hover{box-shadow:0 0 20px #9333ea;}
+
+section{display:none; min-height:100vh;}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 60px;
+  background:#020617;
+}
+nav a{
+  color:#9ca3af;
+  margin-left:20px;
+  text-decoration:none;
+}
+nav a:hover{color:white;}
+
+/* HOME */
+#home{
+  display:block;
+  text-align:center;
+  padding:120px 20px;
+  background:radial-gradient(circle at top,#1f2937,#0b0b0f);
+}
+#home h1{
+  font-size:48px;
+  color:white;
+  text-shadow:0 0 20px #7c3aed;
+}
+#home p{
+  max-width:600px;
+  margin:20px auto;
+  color:#9ca3af;
+}
+
+/* REGISTER */
+#register{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.form-box{
+  background:#020617;
+  padding:40px;
+  width:350px;
+  border-radius:16px;
+  box-shadow:0 0 40px rgba(124,58,237,.4);
+}
+.form-box h2{text-align:center;margin-bottom:20px;}
+.form-box input{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  background:#111827;
+  border:1px solid #1f2937;
+  border-radius:8px;
+  color:white;
+}
+
+/* DASHBOARD */
+#launch{
+  display:flex;
+}
+.sidebar{
+  width:220px;
+  background:#020617;
+  padding:30px;
+}
+.sidebar a{
+  display:block;
+  color:#9ca3af;
+  margin:15px 0;
+  text-decoration:none;
+}
+.sidebar a:hover{color:white;}
+
+.main{
+  flex:1;
+  padding:40px;
+}
+.cards{
+  display:flex;
+  gap:20px;
+}
+.card{
+  background:#111827;
+  padding:30px;
+  width:220px;
+  border-radius:14px;
+  box-shadow:0 0 25px rgba(124,58,237,.3);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h2>DarkSaaS+</h2>
+  <div>
+    <a href="#" onclick="show('home')">Home</a>
+    <a href="#" onclick="show('register')">Get Started</a>
+    <a href="#" onclick="show('launch')">Launch App</a>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<section id="home">
+  <h1>Premium SaaS for Elite Teams</h1>
+  <p>Dark themed, modern, premium SaaS platform with smooth UI and effects.</p>
+  <button class="btn" onclick="show('register')">Get Started</button>
+</section>
+
+<!-- REGISTER PAGE -->
+<section id="register">
+  <div class="form-box">
+    <h2>Create Account</h2>
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <button class="btn" onclick="show('launch')">Register & Launch</button>
+  </div>
+</section>
+
+<!-- DASHBOARD / LAUNCH -->
+<section id="launch">
+  <div class="sidebar">
+    <h3>Dashboard</h3>
+    <a href="#">Overview</a>
+    <a href="#">Analytics</a>
+    <a href="#">Settings</a>
+    <a href="#" onclick="show('home')">Logout</a>
+  </div>
+
+  <div class="main">
+    <h1>Welcome Machi 🚀</h1>
+    <p>Premium SaaS Dashboard</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Users</h3>
+        <p>1,245 Active</p>
+      </div>
+      <div class="card">
+        <h3>Revenue</h3>
+        <p>₹2.4L</p>
+      </div>
+      <div class="card">
+        <h3>Uptime</h3>
+        <p>98%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function show(page){
+  document.querySelectorAll("section").forEach(sec=>{
+    sec.style.display="none";
+  });
+  document.getElementById(page).style.display="flex";
+  if(page==="home"){
+    document.getElementById(page).style.display="block";
+  }
+}
+</script>
+
+</body>
+</html>
